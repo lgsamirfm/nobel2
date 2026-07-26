@@ -1,0 +1,323 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* Adaptive shadcn tokens (flip between light/dark) */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Fixed luxury accents (do NOT flip role) */
+  --color-gold: var(--gold);
+  --color-golddark: var(--golddark);
+  --color-ink: var(--ink);        /* fixed dark surface */
+  --color-cream: var(--cream);    /* fixed light surface */
+
+  /* Decorative blob tones (flip) */
+  --color-champagne: var(--champagne);
+  --color-blush: var(--blush);
+  --color-sand: var(--sand);
+
+  --font-sans: var(--font-vazir);
+  --font-serif: var(--font-serif);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  :root {
+    --radius: 1rem;
+    /* Light — warm cream luxury */
+    --background: #fcfaf7;
+    --foreground: #3d352c;
+    --card: #ffffff;
+    --card-foreground: #3d352c;
+    --popover: #ffffff;
+    --popover-foreground: #3d352c;
+    --primary: #b89968;
+    --primary-foreground: #ffffff;
+    --secondary: #f6f1e9;
+    --secondary-foreground: #3d352c;
+    --muted: #f6f1e9;
+    --muted-foreground: #7a6f62;
+    --accent: #f6f1e9;
+    --accent-foreground: #3d352c;
+    --destructive: #c0613a;
+    --border: #eae3d6;
+    --input: #eae3d6;
+    --ring: #b89968;
+    /* Fixed accents */
+    --gold: #b89968;
+    --golddark: #9a7e50;
+    --ink: #3d352c;
+    --cream: #fcfaf7;
+    /* Decorative */
+    --champagne: #e8d9be;
+    --blush: #f3e6e0;
+    --sand: #ede4d3;
+    /* Scrollbar */
+    --scrollbar: #e0d0ad;
+    --frame: #ffffff;
+  }
+
+  .dark {
+    /* Dark — warm espresso luxury */
+    --background: #17130f;
+    --foreground: #f0e7d8;
+    --card: #241d16;
+    --card-foreground: #f0e7d8;
+    --popover: #241d16;
+    --popover-foreground: #f0e7d8;
+    --primary: #cba766;
+    --primary-foreground: #17130f;
+    --secondary: #211b15;
+    --secondary-foreground: #f0e7d8;
+    --muted: #211b15;
+    --muted-foreground: #a89c87;
+    --accent: #211b15;
+    --accent-foreground: #f0e7d8;
+    --destructive: #d97757;
+    --border: #382e22;
+    --input: #382e22;
+    --ring: #cba766;
+    /* Fixed accents (gold slightly brighter for contrast) */
+    --gold: #cba766;
+    --golddark: #a8893f;
+    --ink: #3d352c;
+    --cream: #fcfaf7;
+    /* Decorative dark tones */
+    --champagne: #3d3024;
+    --blush: #3a2a24;
+    --sand: #2d2620;
+    /* Scrollbar */
+    --scrollbar: #4a3d2e;
+    --frame: #f0e7d8;
+  }
+
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-vazir), system-ui, sans-serif;
+    font-feature-settings: "ss01";
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+  ::selection {
+    background: var(--gold);
+    color: var(--cream);
+  }
+}
+
+/* ===== Luxury custom utilities ===== */
+.font-serif {
+  font-family: var(--font-serif), var(--font-vazir), serif;
+}
+.font-sans {
+  font-family: var(--font-vazir), system-ui, sans-serif;
+}
+
+/* Elegant text gradient for accents */
+.text-gold-gradient {
+  background: linear-gradient(105deg, var(--gold) 0%, var(--golddark) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Soft luxury shadow */
+.shadow-soft {
+  box-shadow: 0 18px 50px -24px rgba(120, 95, 60, 0.22), 0 4px 14px -8px rgba(120, 95, 60, 0.12);
+}
+.dark .shadow-soft {
+  box-shadow: 0 18px 50px -24px rgba(0, 0, 0, 0.55), 0 4px 14px -8px rgba(0, 0, 0, 0.4);
+}
+.shadow-soft-lg {
+  box-shadow: 0 40px 80px -32px rgba(120, 95, 60, 0.28), 0 8px 24px -12px rgba(120, 95, 60, 0.14);
+}
+.dark .shadow-soft-lg {
+  box-shadow: 0 40px 80px -32px rgba(0, 0, 0, 0.65), 0 8px 24px -12px rgba(0, 0, 0, 0.45);
+}
+.shadow-glow {
+  box-shadow: 0 0 0 1px rgba(184, 153, 104, 0.12), 0 24px 60px -28px rgba(184, 153, 104, 0.35);
+}
+
+/* Glass card */
+.glass {
+  background: rgba(255, 255, 255, 0.66);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+.dark .glass {
+  background: rgba(36, 29, 22, 0.66);
+  border: 1px solid rgba(240, 231, 216, 0.1);
+}
+
+/* Thin divider with center diamond */
+.divider-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  color: var(--gold);
+}
+.divider-ornament::before,
+.divider-ornament::after {
+  content: "";
+  height: 1px;
+  width: 56px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0.6;
+}
+
+/* Custom scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--scrollbar);
+  border-radius: 999px;
+  border: 3px solid var(--background);
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--gold);
+}
+
+/* Decorative blurred blobs */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.55;
+  pointer-events: none;
+  z-index: 0;
+}
+.dark .blob {
+  opacity: 0.4;
+}
+
+/* Floating animation */
+@keyframes floaty {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(1.5deg); }
+}
+.animate-floaty {
+  animation: floaty 7s ease-in-out infinite;
+}
+@keyframes floaty-slow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(-1deg); }
+}
+.animate-floaty-slow {
+  animation: floaty-slow 9s ease-in-out infinite;
+}
+
+/* Slow spin for decorative rings */
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: spin-slow 28s linear infinite;
+}
+
+/* Shimmer for buttons */
+@keyframes shimmer {
+  0% { transform: translateX(-120%) skewX(-20deg); }
+  100% { transform: translateX(220%) skewX(-20deg); }
+}
+
+/* Marquee for the trust strip
+   Robust seamless loop: the track holds 4 identical groups and translates
+   by -50%. Because two full groups always remain on screen at the loop
+   point, the bar never shows an empty gap — even on very wide screens or
+   when the items array is small. Adding more items just widens each group
+   and stays seamless. */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@layer utilities {
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    /* Force LTR so the track lays out left-to-right and translateX(-50%)
+       scrolls content correctly. The Persian text inside each item still
+       renders properly because direction only affects layout flow, not the
+       glyphs themselves. */
+    direction: ltr;
+    animation: marquee 22s linear infinite;
+    will-change: transform;
+  }
+  .marquee-track:hover {
+    animation-play-state: paused;
+  }
+  .marquee-group {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    padding-right: 3rem;
+    flex-shrink: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+      animation: none;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+    }
+  }
+}
+
+/* Theme transition for elements that change color */
+.theme-transition {
+  transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Hide scrollbar utility for horizontal scroll areas */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
